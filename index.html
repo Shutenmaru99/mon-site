@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour toi ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      background: #e63950;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: fall linear forwards;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img id="img" src="./img.png" alt="Photo" style="width:100%; border-radius:15px; margin-bottom:20px; display:none;">
+    <h1 id="title">Coucou MK ❤️</h1>
+    <p id="text">J'ai un petit message pour toi…</p>
+    <button id="btn" onclick="nextStep()">Clique ici</button>
+  </div>
+
+  <script>
+    let step = 0;
+
+    function nextStep() {
+      const title = document.getElementById('title');
+      const text = document.getElementById('text');
+      const btn = document.getElementById('btn');
+
+      step++;
+
+      if (step === 1) {
+        title.innerText = 'Tu sais quoi ?';
+        text.innerText = 'Chaque jour avec toi est spécial ✨';
+      } else if (step === 2) {
+        title.innerText = 'Encore un truc…';
+        text.innerText = 'Tu me rends vraiment heureux 😘';
+      } else if (step === 3) {
+        title.innerText = 'Et surtout…';
+        text.innerText = 'Je voulais te dire quelque chose d’important ❤️';
+        btn.innerText = 'Découvrir';
+      } else {
+        title.innerText = 'Je t’aimmmmmme ❤️';
+        text.innerText = 'Même si tu me regarde comme ça.';
+        btn.classList.add('hidden');
+        document.getElementById('img').style.display = 'block';
+      }
+    }
+      // Cœurs qui tombent
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+  </script>
+
+</body>
+</html>
